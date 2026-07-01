@@ -1,0 +1,283 @@
+:root {
+  --font-title: 'Gochi Hand', 'Caveat', cursive;
+  --font-hand: 'Caveat', cursive;
+  --font-body: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --font-note: 'Kalam', 'Patrick Hand', cursive;
+
+  --ink: #4a3f2f;
+  --ink-soft: #7a6c56;
+  --desk-1: #f7ecd6;
+  --desk-2: #ecd8b4;
+  --desk-3: #e2c99f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-note);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- the desk ---------------------------------------------------------- */
+
+.desk {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background-color: var(--desk-2);
+  background-image:
+    radial-gradient(circle at 22% 12%, rgba(255, 250, 236, 0.9) 0%, rgba(255, 250, 236, 0) 42%),
+    radial-gradient(circle at 82% 88%, rgba(226, 201, 159, 0.7) 0%, rgba(226, 201, 159, 0) 48%),
+    linear-gradient(155deg, var(--desk-1) 0%, var(--desk-2) 55%, var(--desk-3) 100%);
+}
+
+/* paper grain over the whole desk */
+.desk::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.desk-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+
+/* ---- toolbar / header -------------------------------------------------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.brand h1 {
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1;
+  margin: 0;
+  color: #5b4a34;
+  text-shadow: 1px 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.brand .tagline {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* little paper-tag buttons */
+.paper-btn,
+.sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: #fffaf0;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(80, 60, 30, 0.16);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.paper-btn:hover,
+.sync-btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 7px 14px rgba(80, 60, 30, 0.2);
+  background: #fffdf6;
+}
+.paper-btn:active,
+.sync-btn:active {
+  transform: translateY(0) rotate(0);
+}
+
+.sync-btn {
+  background: #fdeec2;
+}
+.sync-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+.sync-icon {
+  display: inline-flex;
+}
+.sync-label {
+  font-size: 1rem;
+}
+
+.demo-badge {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: #8a5a2b;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffe3b0,
+    #ffe3b0 6px,
+    #ffd98f 6px,
+    #ffd98f 12px
+  );
+  padding: 5px 12px;
+  border-radius: 999px;
+  transform: rotate(-3deg);
+  box-shadow: 0 3px 7px rgba(120, 80, 30, 0.22);
+}
+
+/* ---- filter bar -------------------------------------------------------- */
+
+.filterbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: -8px 0 20px;
+}
+.filter-label {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+  margin-right: 2px;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+  box-shadow: 0 3px 7px rgba(80, 60, 30, 0.12);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease,
+    background 0.14s ease;
+}
+.filter-chip:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.filter-chip.active {
+  background: #fdeec2;
+  border-color: #e6b978;
+  box-shadow: 0 4px 10px rgba(120, 80, 30, 0.2);
+}
+.filter-count {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  padding: 1px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+.filter-chip.active .filter-count {
+  background: rgba(160, 110, 40, 0.18);
+  color: #8a5a2b;
+}
+
+/* ---- states ------------------------------------------------------------ */
+
+.board-note,
+.board-empty {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 60px;
+}
+.board-empty .board-empty-doodle {
+  font-size: 3rem;
+}
+.board-empty .muted {
+  font-size: 1.2rem;
+  opacity: 0.75;
+}
+
+.error-strip {
+  font-family: var(--font-body);
+  background: #ffe0dd;
+  color: #8a3b34;
+  border-radius: 10px;
+  padding: 8px 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 7px rgba(120, 50, 40, 0.16);
+}
+
+/* ---- doodles ----------------------------------------------------------- */
+
+.doodles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.doodle {
+  position: absolute;
+  opacity: 0.4;
+}
+.doodle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.drift-a {
+  animation: drift-a 11s ease-in-out infinite;
+}
+.drift-b {
+  animation: drift-b 14s ease-in-out infinite;
+}
+.drift-c {
+  animation: drift-c 9s ease-in-out infinite;
+}
+@keyframes drift-a {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-3deg); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-a,
+  .drift-b,
+  .drift-c {
+    animation: none;
+  }
+}
