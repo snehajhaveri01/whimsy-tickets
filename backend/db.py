@@ -158,9 +158,7 @@ def delete_note(note_id: str) -> None:
         conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
 
 
-def count_notes(include_archived: bool = True) -> int:
-    query = "SELECT COUNT(*) FROM notes WHERE trashed = 0"
-    if not include_archived:
-        query += " AND archived = 0"
+def count_notes() -> int:
+    """Count non-trashed notes (archived included)."""
     with _connect() as conn:
-        return int(conn.execute(query).fetchone()[0])
+        return int(conn.execute("SELECT COUNT(*) FROM notes WHERE trashed = 0").fetchone()[0])

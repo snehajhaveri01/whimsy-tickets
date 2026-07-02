@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { colorEdge, colorFill, COLOR_ORDER } from '../colors.js'
-import { formatDate, noteToText } from '../utils.js'
+import { formatDate } from '../utils.js'
+import { useCopyNote } from '../useCopyNote.js'
 import Checklist from './Checklist.jsx'
 import GrowText from './GrowText.jsx'
 import { ArchiveIcon, CloseIcon, CopyIcon, PaletteIcon, PinIcon, TrashIcon } from './Icons.jsx'
 
 export default function NoteModal({ note, onClose, handlers }) {
   const [showColors, setShowColors] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopyNote(note)
   const titleRef = useRef(null)
 
   useEffect(() => {
@@ -32,16 +33,6 @@ export default function NoteModal({ note, onClose, handlers }) {
   const accent = colorEdge(note.color)
   const isList = note.type === 'list'
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(noteToText(note))
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    } catch {
-      /* clipboard unavailable */
-    }
-  }
-
   return (
     <motion.div
       className="modal-backdrop"
@@ -52,7 +43,7 @@ export default function NoteModal({ note, onClose, handlers }) {
     >
       <motion.div
         className="modal-note"
-        style={{ background: fill }}
+        style={{ background: fill, '--note-ink': accent }}
         initial={{ scale: 0.9, y: 24, opacity: 0 }}
         animate={{ scale: 1, y: 0, opacity: 1 }}
         exit={{ scale: 0.92, y: 12, opacity: 0 }}
@@ -104,7 +95,7 @@ export default function NoteModal({ note, onClose, handlers }) {
         {note.labels?.length > 0 && (
           <div className="note-labels">
             {note.labels.map((l) => (
-              <span key={l} className="label-chip" style={{ background: `${accent}55` }}>
+              <span key={l} className="label-chip" style={{ background: `${accent}22` }}>
                 {l}
               </span>
             ))}

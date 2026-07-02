@@ -10,7 +10,7 @@ function hash(str) {
 }
 
 // A stable value in [min, max] derived from an id + salt.
-export function stableRange(id, salt, min, max) {
+function stableRange(id, salt, min, max) {
   const h = hash(id + ':' + salt)
   return min + (h % 1000) / 1000 * (max - min)
 }

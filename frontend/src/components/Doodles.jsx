@@ -55,14 +55,6 @@ function Snail() {
   )
 }
 
-function Squiggle() {
-  return (
-    <svg viewBox="0 0 120 20" {...stroke}>
-      <path d="M4 12c8-10 16 8 24 0s16 8 24 0 16 8 24 0 16 8 24 0" />
-    </svg>
-  )
-}
-
 function PaperPlane() {
   return (
     <svg viewBox="0 0 60 60" {...stroke}>
@@ -90,16 +82,17 @@ function Plant() {
 }
 
 // position (as % of viewport), size in px, drift class, gentle tint
+// tints drawn from the brand palette (Airplane / Tropical / Tomato / Sun / Bubble Gum / Monet)
 const DOODLES = [
-  { C: Sun, top: '6%', left: '4%', size: 88, drift: 'drift-a', tint: '#e8a94e' },
-  { C: Cloud, top: '12%', left: '82%', size: 120, drift: 'drift-b', tint: '#a9b6c9' },
-  { C: Sparkle, top: '30%', left: '92%', size: 46, drift: 'drift-c', tint: '#d9a441' },
-  { C: Coffee, top: '76%', left: '3%', size: 74, drift: 'drift-b', tint: '#a9805c' },
-  { C: Snail, top: '86%', left: '20%', size: 86, drift: 'drift-a', tint: '#8a9a6b' },
-  { C: PaperPlane, top: '68%', left: '90%', size: 78, drift: 'drift-c', tint: '#8fa7bd' },
-  { C: Heart, top: '48%', left: '2%', size: 44, drift: 'drift-c', tint: '#d98aa6' },
-  { C: Plant, top: '84%', left: '80%', size: 84, drift: 'drift-a', tint: '#7fa06a' },
-  { C: Sparkle, top: '4%', left: '54%', size: 34, drift: 'drift-b', tint: '#d9a441' },
+  { C: Sun, top: '6%', left: '4%', size: 88, drift: 'drift-a', tint: '#E4A93B' },
+  { C: Cloud, top: '12%', left: '82%', size: 120, drift: 'drift-b', tint: '#80B0E8' },
+  { C: Sparkle, top: '30%', left: '92%', size: 46, drift: 'drift-c', tint: '#008471' },
+  { C: Coffee, top: '76%', left: '3%', size: 74, drift: 'drift-b', tint: '#C45F3F' },
+  { C: Snail, top: '86%', left: '20%', size: 86, drift: 'drift-a', tint: '#898E46' },
+  { C: PaperPlane, top: '68%', left: '90%', size: 78, drift: 'drift-c', tint: '#008471' },
+  { C: Heart, top: '48%', left: '2%', size: 44, drift: 'drift-c', tint: '#F29CC3' },
+  { C: Plant, top: '84%', left: '80%', size: 84, drift: 'drift-a', tint: '#6E9A3C' },
+  { C: Sparkle, top: '4%', left: '54%', size: 34, drift: 'drift-b', tint: '#C45F3F' },
 ]
 
 export default function Doodles() {

@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import config, db, schemas
+from . import __version__, config, db, schemas
 from .keep_client import KeepError
 from .sync_service import SyncService
 
@@ -34,7 +34,7 @@ async def lifespan(app: FastAPI):
             task.cancel()
 
 
-app = FastAPI(title="Whimsy Desk", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Whimsy Desk", version=__version__, lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

@@ -49,12 +49,6 @@ export const TrashIcon = (p) => (
   </Svg>
 )
 
-export const PlusIcon = (p) => (
-  <Svg {...p}>
-    <path d="M12 5.5v13M5.5 12h13" />
-  </Svg>
-)
-
 export const RefreshIcon = (p) => (
   <Svg {...p}>
     <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
@@ -77,12 +71,6 @@ export const ListGlyph = (p) => (
   </Svg>
 )
 
-export const CheckIcon = (p) => (
-  <Svg {...p}>
-    <path d="M5 12.5 10 17.5 19.5 6.5" />
-  </Svg>
-)
-
 export const CloseIcon = (p) => (
   <Svg {...p}>
     <path d="M6 6l12 12M18 6 6 18" />
@@ -93,5 +81,20 @@ export const CopyIcon = (p) => (
   <Svg {...p}>
     <rect x="8.5" y="8.5" width="11" height="12" rx="2" />
     <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" />
+  </Svg>
+)
+
+export const GridIcon = (p) => (
+  <Svg {...p}>
+    <rect x="4" y="4" width="7" height="7" rx="1.5" />
+    <rect x="13" y="4" width="7" height="7" rx="1.5" />
+    <rect x="4" y="13" width="7" height="7" rx="1.5" />
+    <rect x="13" y="13" width="7" height="7" rx="1.5" />
+  </Svg>
+)
+
+export const RowsIcon = (p) => (
+  <Svg {...p}>
+    <path d="M4 6.5h16M4 12h16M4 17.5h16" />
   </Svg>
 )

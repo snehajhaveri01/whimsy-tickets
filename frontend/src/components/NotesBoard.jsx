@@ -1,7 +1,8 @@
 import { AnimatePresence } from 'framer-motion'
 import StickyNote from './StickyNote.jsx'
+import NoteRow from './NoteRow.jsx'
 
-export default function NotesBoard({ notes, loading, filtered, onOpen }) {
+export default function NotesBoard({ notes, loading, filtered, view, onOpen }) {
   if (loading) {
     return <p className="board-note">unfolding your notes…</p>
   }
@@ -21,6 +22,18 @@ export default function NotesBoard({ notes, loading, filtered, onOpen }) {
           </>
         )}
       </div>
+    )
+  }
+
+  if (view === 'list') {
+    return (
+      <ul className="board-list">
+        <AnimatePresence>
+          {notes.map((note) => (
+            <NoteRow key={note.id} note={note} onOpen={onOpen} />
+          ))}
+        </AnimatePresence>
+      </ul>
     )
   }
 

@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { colorEdge, colorFill } from '../colors.js'
-import { noteToText, pinOffsetFor, tiltFor } from '../utils.js'
+import { pinOffsetFor, tiltFor } from '../utils.js'
+import { useCopyNote } from '../useCopyNote.js'
 import { CopyIcon } from './Icons.jsx'
 
 function Pushpin({ color }) {
@@ -17,7 +17,7 @@ function Pushpin({ color }) {
 
 // A read-only "ticket" preview. Click anywhere to open the detail modal.
 export default function StickyNote({ note, onOpen }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopyNote(note)
   const fill = colorFill(note.color)
   const accent = colorEdge(note.color)
   const tilt = tiltFor(note.id)
@@ -28,17 +28,6 @@ export default function StickyNote({ note, onOpen }) {
   const moreItems = isList ? note.items.length - previewItems.length : 0
   const isEmpty = !note.title && !note.text && (!isList || note.items.length === 0)
 
-  const copy = async (e) => {
-    e.stopPropagation()
-    try {
-      await navigator.clipboard.writeText(noteToText(note))
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1400)
-    } catch {
-      /* clipboard unavailable */
-    }
-  }
-
   return (
     <motion.li
       className="note-slot"
@@ -46,11 +35,10 @@ export default function StickyNote({ note, onOpen }) {
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.85 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-      whileHover={{ y: -6 }}
     >
       <div
         className="note note-card"
-        style={{ '--tilt': `${tilt}deg`, background: fill }}
+        style={{ '--tilt': `${tilt}deg`, '--note-ink': accent, background: fill }}
         role="button"
         tabIndex={0}
         onClick={() => onOpen(note.id)}
@@ -65,7 +53,7 @@ export default function StickyNote({ note, onOpen }) {
           {note.pinned ? (
             <Pushpin color={accent} />
           ) : (
-            <span className="tape" style={{ background: `${accent}88` }} />
+            <span className="tape" style={{ background: `${accent}30` }} />
           )}
         </div>
 
@@ -97,7 +85,7 @@ export default function StickyNote({ note, onOpen }) {
         {note.labels?.length > 0 && (
           <div className="note-labels">
             {note.labels.map((l) => (
-              <span key={l} className="label-chip" style={{ background: `${accent}55` }}>
+              <span key={l} className="label-chip" style={{ background: `${accent}22` }}>
                 {l}
               </span>
             ))}

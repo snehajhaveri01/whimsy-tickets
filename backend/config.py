@@ -47,8 +47,7 @@ STATE_PATH = Path(os.getenv("STATE_PATH", str(DATA_DIR / "keep_state.json")))
 # (>= 60s) to respect Keep's rate limits and avoid tripping bot detection.
 SYNC_INTERVAL = int(os.getenv("SYNC_INTERVAL", "120"))
 
-HOST = os.getenv("HOST", "127.0.0.1")
-PORT = int(os.getenv("PORT", "8000"))
+# (Server bind host/port are read from the environment by run.sh / uvicorn directly.)
 
 # Allow the Vite dev server to call the API during development.
 CORS_ORIGINS = [
