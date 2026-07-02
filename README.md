@@ -9,6 +9,10 @@ handwritten type, paper textures, doodles, and gentle animations.
 
 <p align="center"><em>“everything you scribbled, gathered gently ✦”</em></p>
 
+| daylight desk | midnight desk |
+| :---: | :---: |
+| ![Whimsy Desk — light](docs/screenshot-light.png) | ![Whimsy Desk — dark](docs/screenshot-dark.png) |
+
 ## What it does
 
 - 🔄 **Two-way sync** with Google Keep (via `gkeepapi`) — read, create, edit, pin, recolor,
@@ -17,6 +21,8 @@ handwritten type, paper textures, doodles, and gentle animations.
   view to read/edit it, with one-tap **copy to clipboard**.
 - 🗓️ **Date filters** — `all · today · this week · this month`, each with a live count.
 - ✅ **Checklists** render as checkboxes you can tick, edit, add to, and remove.
+- 🌙 **Midnight desk** — a dark theme (moon/sun toggle in the toolbar, remembered per browser).
+- 📱 **Installable** — PWA manifest + icons, so it opens in its own window like a real app.
 - 💾 **Local cache** in SQLite so the desk loads instantly and survives Keep hiccups.
 - 🎨 **Cozy UI**: sticky notes with tape & pushpins, Keep colors mapped to soft pastels,
   handwriting fonts, scattered doodles, drag-to-peel, and a background auto-refresh.
@@ -121,6 +127,18 @@ cd frontend && npm install && npm run dev
 # → http://localhost:5173
 ```
 
+## Install as an app
+
+With the server running at `http://127.0.0.1:8000`:
+
+- **Chrome / Edge / Brave**: open the URL → ⋮ menu → *Cast, save and share* → **Install page as
+  app…** (or the install icon in the address bar). Whimsy opens in its own window with its own
+  dock icon.
+- **Safari (macOS)**: open the URL → **File → Add to Dock…**
+- **iOS / Android**: share menu → **Add to Home Screen**.
+
+The app icon, name, and standalone window come from [manifest.webmanifest](frontend/public/manifest.webmanifest).
+
 ## API
 
 | Method   | Path                                  | Purpose                                  |
@@ -161,6 +179,10 @@ run.sh       one-command demo run
   risk of tripping Google's automation checks. Sync is throttled and single-flight to be gentle.
 - If Keep is unreachable, the desk keeps showing the last cached notes and surfaces the error.
 - Not affiliated with Google. For personal use.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Not affiliated with Google; for personal use.
 
 ## Troubleshooting
 

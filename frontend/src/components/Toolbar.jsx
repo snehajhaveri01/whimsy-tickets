@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ListGlyph, NoteGlyph, RefreshIcon } from './Icons.jsx'
+import { ListGlyph, MoonIcon, NoteGlyph, RefreshIcon, SunIcon } from './Icons.jsx'
 import { timeAgo } from '../utils.js'
 
 function Spinner() {
@@ -14,7 +14,16 @@ function Spinner() {
   )
 }
 
-export default function Toolbar({ status, syncing, creating, onSync, onNewNote, onNewList }) {
+export default function Toolbar({
+  status,
+  syncing,
+  creating,
+  theme,
+  onTheme,
+  onSync,
+  onNewNote,
+  onNewList,
+}) {
   const synced = timeAgo(status?.last_synced)
   const demo = status?.demo_mode
 
@@ -54,6 +63,16 @@ export default function Toolbar({ status, syncing, creating, onSync, onNewNote, 
           <span className="sync-label">
             {syncing ? 'tidying up…' : synced ? `synced ${synced}` : 'sync'}
           </span>
+        </button>
+
+        <button
+          type="button"
+          className="paper-btn theme-btn"
+          onClick={onTheme}
+          title={theme === 'dark' ? 'switch to daylight desk' : 'switch to midnight desk'}
+          aria-label="toggle dark mode"
+        >
+          {theme === 'dark' ? <SunIcon size={18} /> : <MoonIcon size={18} />}
         </button>
 
         {demo && <span className="demo-badge" title="Sample notes — no Google account connected">demo desk</span>}

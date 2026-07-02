@@ -84,6 +84,20 @@ export const CopyIcon = (p) => (
   </Svg>
 )
 
+export const MoonIcon = (p) => (
+  <Svg {...p}>
+    <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" />
+    <path d="M17 4.5l.5 1.8 1.8.5-1.8.5-.5 1.8-.5-1.8-1.8-.5 1.8-.5.5-1.8Z" />
+  </Svg>
+)
+
+export const SunIcon = (p) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="4.5" />
+    <path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18" />
+  </Svg>
+)
+
 export const GridIcon = (p) => (
   <Svg {...p}>
     <rect x="4" y="4" width="7" height="7" rx="1.5" />

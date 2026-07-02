@@ -408,7 +408,7 @@
   align-items: center;
   gap: 12px;
   padding: 11px 16px;
-  background: #fffdf5;
+  background: var(--paper);
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(40, 48, 43, 0.1);
   cursor: pointer;
@@ -466,10 +466,13 @@
 .row-label {
   font-family: var(--font-body);
   font-size: 0.78rem;
-  color: #5a4a34;
+  color: var(--ink-soft);
   background: rgba(40, 48, 43, 0.08);
   border-radius: 999px;
   padding: 2px 9px;
+}
+[data-theme='dark'] .row-label {
+  background: rgba(255, 255, 255, 0.1);
 }
 .row-pin {
   flex: none;
@@ -497,6 +500,15 @@
   color: var(--ink);
   background: rgba(40, 48, 43, 0.12);
 }
+[data-theme='dark'] .note-row:hover .row-copy {
+  background: rgba(255, 255, 255, 0.08);
+}
+[data-theme='dark'] .row-copy:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+[data-theme='dark'] .note-row .copied-mini {
+  color: #7ed488;
+}
 @media (max-width: 560px) {
   .row-labels {
     display: none;
@@ -505,6 +517,9 @@
 
 /* ---- detail modal ------------------------------------------------------ */
 
+[data-theme='dark'] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.62);
+}
 .modal-backdrop {
   position: fixed;
   inset: 0;

@@ -19,9 +19,25 @@ export default function App() {
   const [dateFilter, setDateFilter] = useState('all')
   const [openId, setOpenId] = useState(null)
   const [view, setView] = useState(() => localStorage.getItem('whimsy-view') || 'board')
+  const [theme, setTheme] = useState(() => localStorage.getItem('whimsy-theme') || 'light')
   const [creating, setCreating] = useState(null) // 'note' | 'list' | null
   const [toast, setToast] = useState(null)
   const createSeed = useRef(0)
+
+  // "midnight desk" theme: applied via a data attribute so CSS vars can flip.
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('whimsy-theme', theme)
+    } catch {
+      /* private mode */
+    }
+  }, [theme])
+
+  const toggleTheme = useCallback(
+    () => setTheme((t) => (t === 'light' ? 'dark' : 'light')),
+    [],
+  )
 
   const changeView = useCallback((v) => {
     setView(v)
@@ -257,6 +273,8 @@ export default function App() {
           status={status}
           syncing={syncing}
           creating={creating}
+          theme={theme}
+          onTheme={toggleTheme}
           onSync={onSync}
           onNewNote={() => create('note')}
           onNewList={() => create('list')}
